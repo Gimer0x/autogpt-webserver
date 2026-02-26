@@ -13,17 +13,17 @@ pub struct ChatCompletion {
     pub temperature: f32,
 }
 
-#[derive(Deserialize)]
-pub struct ChatResponse {
-    pub choices: Vec<Choice>,
-}
- 
-#[derive(Deserialize)]
-pub struct Choice {
-    pub message: MessageContent,
-}
- 
-#[derive(Deserialize)]
-pub struct MessageContent {
+#[derive(Debug, Deserialize)]
+pub struct APIMessage {
     pub content: String,
+}
+
+#[derive(Debug, Deserialize)]
+pub struct APIChoice {
+    pub message: APIMessage,
+}
+
+#[derive(Debug, Deserialize)]
+pub struct APIResponse {
+    pub choices: Vec<APIChoice>,
 }
