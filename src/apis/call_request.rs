@@ -1,4 +1,4 @@
-use crate::models::general::llm::{ChatCompletion, APIResponse, Message};
+use crate::models::general::llm::{APIResponse, ChatCompletion, Message};
 use dotenv::dotenv;
 use reqwest::Client;
 use std::env;
@@ -18,18 +18,18 @@ pub async fn call_gpt(messages: Vec<Message>) -> Result<String, Box<dyn std::err
 
     // Create headers.
     let mut headers: HeaderMap = HeaderMap::new();
-    
+
     // Create api key header
     headers.insert(
         "authorization",
         HeaderValue::from_str(&format!("Bearer {}", api_key))
-        .map_err(|e| -> Box<dyn std::error::Error + Send> { Box::new(e) })?,
+            .map_err(|e| -> Box<dyn std::error::Error + Send> { Box::new(e) })?,
     );
 
     // Create api org header
     headers.insert(
         "OpenAI-Organization",
-            HeaderValue::from_str(api_org.as_str())
+        HeaderValue::from_str(api_org.as_str())
             .map_err(|e| -> Box<dyn std::error::Error + Send> { Box::new(e) })?,
     );
 
@@ -45,7 +45,7 @@ pub async fn call_gpt(messages: Vec<Message>) -> Result<String, Box<dyn std::err
         messages,
         temperature: 0.1,
     };
-    
+
     // Troubleshooting
     // let res_raw = client
     //   .post(url)
@@ -58,7 +58,6 @@ pub async fn call_gpt(messages: Vec<Message>) -> Result<String, Box<dyn std::err
     // let res:ChatResponse= serde_json::from_str(&body).unwrap();
     // let response_text = &res.choices[0].message.content.clone();
     // dbg!(response_text);
-
 
     // Extract API Response
     let res: APIResponse = client
@@ -73,7 +72,6 @@ pub async fn call_gpt(messages: Vec<Message>) -> Result<String, Box<dyn std::err
 
     // Send Response
     Ok(res.choices[0].message.content.clone())
-
 }
 
 #[cfg(test)]

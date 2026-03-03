@@ -1,2 +1,2 @@
 pub mod command_line;
-pub mod generals;
+pub mod general;

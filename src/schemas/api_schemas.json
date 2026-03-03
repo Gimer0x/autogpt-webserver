@@ -1,0 +1,24 @@
+[
+  {
+    "route": "/crypto",
+    "is_route_dynamic": "false",
+    "method": "get",
+    "request_body": "None",
+    "response": {
+      "id": "string",
+      "name": "string",
+      "price": "number"
+    }
+  },
+  {
+    "route": "/crypto/{id}",
+    "is_route_dynamic": "true",
+    "method": "get",
+    "request_body": "None",
+    "response": {
+      "id": "string",
+      "name": "string",
+      "price": "number"
+    }
+  }
+]
